@@ -11,7 +11,7 @@
   "homepage": "https://github.com/xtian/pulumi-chatto",
   "license": "Apache-2.0",
   "repository": "https://github.com/xtian/pulumi-chatto",
-  "logoUrl": "https://raw.githubusercontent.com/chattocorp/chatto/v0.6.0/apps/docs-website/public/favicon.svg",
+  "logoUrl": "https://raw.githubusercontent.com/chattocorp/chatto/v0.6.1/apps/docs-website/public/favicon.svg",
   "pluginDownloadURL": "github://api.github.com/xtian/pulumi-chatto",
   "publisher": "xtian",
   "namespace": "xtian",

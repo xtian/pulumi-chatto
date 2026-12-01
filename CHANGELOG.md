@@ -10,6 +10,7 @@ This file lists the notable changes in each release. The format follows
 
 - The provider identifies itself to the Chatto server with a
   `pulumi-chatto/<version>` User-Agent header.
+- Updated the provider for Chatto v0.6.1.
 
 ## [0.3.0] - 2026-11-27
 

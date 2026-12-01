@@ -164,7 +164,7 @@ Pulumi downloads.
 
 ## Chatto Version
 
-The flake pins the Chatto source (`v0.6.0`). The API client and the
+The flake pins the Chatto source (`v0.6.1`). The API client and the
 `Permission` enum come from that version. To support a newer Chatto, change the
 `chatto` input in `flake.nix`, then run `nix flake update chatto` and
 `generate`.
