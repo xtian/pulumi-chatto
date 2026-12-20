@@ -3,15 +3,16 @@
 Manage [Chatto](https://chatto.run) servers with [Pulumi](https://www.pulumi.com). The provider supports
 these resources:
 
-| Resource                      | Purpose                                                              | Resource ID                                        |
-| ----------------------------- | -------------------------------------------------------------------- | -------------------------------------------------- |
-| `chatto:index:Bot`            | A bot account                                                        | Bot user ID                                        |
-| `chatto:index:BotPermission`  | A permission granted to a bot at server, group, room, or DM scope    | `<botUserId>/<permission>/<scopeKind>[/<scopeId>]` |
-| `chatto:index:RoomGroup`      | A sidebar section that holds rooms                                   | Group ID                                           |
-| `chatto:index:Room`           | A channel room                                                       | Room ID                                            |
-| `chatto:index:RoomMember`     | An explicit member of a channel room                                 | `<roomId>/<userId>`                                |
-| `chatto:index:Role`           | A custom server role                                                 | Role name                                          |
-| `chatto:index:RolePermission` | An allow or deny decision for a role at server, group, or room scope | `<roleName>/<permission>/<scopeKind>[/<scopeId>]`  |
+| Resource                          | Purpose                                                              | Resource ID                                        |
+| --------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------- |
+| `chatto:index:Bot`                | A bot account                                                        | Bot user ID                                        |
+| `chatto:index:BotOutboundWebhook` | An outbound webhook endpoint for a bot                               | `<botUserId>/<webhookId>`                          |
+| `chatto:index:BotPermission`      | A permission granted to a bot at server, group, room, or DM scope    | `<botUserId>/<permission>/<scopeKind>[/<scopeId>]` |
+| `chatto:index:RoomGroup`          | A sidebar section that holds rooms                                   | Group ID                                           |
+| `chatto:index:Room`               | A channel room                                                       | Room ID                                            |
+| `chatto:index:RoomMember`         | An explicit member of a channel room                                 | `<roomId>/<userId>`                                |
+| `chatto:index:Role`               | A custom server role                                                 | Role name                                          |
+| `chatto:index:RolePermission`     | An allow or deny decision for a role at server, group, or room scope | `<roleName>/<permission>/<scopeKind>[/<scopeId>]`  |
 
 ## Installation
 
@@ -116,10 +117,24 @@ resources:
     properties:
       roomId: ${alerts.id}
       userId: ${alertBot.id}
+
+  alertBotWebhook:
+    type: chatto:BotOutboundWebhook
+    properties:
+      botUserId: ${alertBot.id}
+      name: alerts-hook
+      url: https://hooks.example.com/chatto
 ```
 
 A bot can post only to rooms it belongs to. Universal rooms include it
 automatically; add it to any other room with `RoomMember`.
+
+Use `BotOutboundWebhook` to register an outbound webhook endpoint for a bot.
+Chatto POSTs room events to `url` signed with an HMAC signing secret that it
+returns once at creation. The provider stores it in the secret `signingSecret`
+output; an imported webhook has no `signingSecret` output. If you set the
+secret `authorization` header value, Chatto never returns it on read, and the
+provider reports whether one is configured via `hasAuthorization`.
 
 See `examples/yaml` for a complete program.
 
@@ -140,6 +155,7 @@ Import a resource with its resource ID:
 pulumi import chatto:index:Room alerts R7ooYlq4dv59W6j
 pulumi import chatto:index:RolePermission techPins tech/message.pin/room/R7ooYlq4dv59W6j
 pulumi import chatto:index:Bot alertBot U5kq2b7xS1fYh0a
+pulumi import chatto:index:BotOutboundWebhook alertBotWebhook U5kq2b7xS1fYh0a/W9mN4p2kQ8vLx3r
 pulumi import chatto:index:BotPermission alertBotPosts U5kq2b7xS1fYh0a/message.post/room/R7ooYlq4dv59W6j
 pulumi import chatto:index:RoomMember alertBotInAlerts R7ooYlq4dv59W6j/U5kq2b7xS1fYh0a
 ```

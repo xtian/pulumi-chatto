@@ -39,6 +39,7 @@ func Provider(version string) (p.Provider, error) {
 		WithFunctions(infer.Function(&GetViewer{})).
 		WithResources(
 			infer.Resource(&Bot{}),
+			infer.Resource(&BotOutboundWebhook{}),
 			infer.Resource(&BotPermission{}),
 			infer.Resource(&Role{}),
 			infer.Resource(&RolePermission{}),

@@ -4,13 +4,25 @@ This file lists the notable changes in each release. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.3.1]
+## [0.4.0] - 2026-12-20
+
+### Added
+
+- The `BotOutboundWebhook` resource manages an outbound webhook endpoint for a
+  bot. The provider stores the HMAC signing secret returned at creation in the
+  secret `signingSecret` output. An imported webhook has no `signingSecret`
+  output.
+
+### Changed
+
+- Updated the provider for Chatto v0.6.1.
+
+## [0.3.1] - 2026-11-27
 
 ### Changed
 
 - The provider identifies itself to the Chatto server with a
   `pulumi-chatto/<version>` User-Agent header.
-- Updated the provider for Chatto v0.6.1.
 
 ## [0.3.0] - 2026-11-27
 
@@ -47,6 +59,7 @@ This file lists the notable changes in each release. The format follows
 
 - Initial release
 
+[0.4.0]: https://github.com/xtian/pulumi-chatto/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/xtian/pulumi-chatto/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/xtian/pulumi-chatto/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/xtian/pulumi-chatto/compare/v0.2.0...v0.2.1

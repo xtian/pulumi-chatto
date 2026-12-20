@@ -388,6 +388,84 @@
         "login"
       ]
     },
+    "chatto:index:BotOutboundWebhook": {
+      "description": "An outbound webhook endpoint for a Chatto bot. Chatto POSTs room events to `url` signed with `signingSecret`. Deleting the resource revokes the webhook. Import with `<botUserId>/<webhookId>`.",
+      "properties": {
+        "authorization": {
+          "type": "string",
+          "description": "Optional complete Authorization header value (e.g. `Bearer <token>`). Chatto never returns it on read.",
+          "secret": true
+        },
+        "botUserId": {
+          "type": "string",
+          "description": "User ID of the managed bot, e.g. the ID of a Bot resource.",
+          "replaceOnChanges": true
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether event delivery is active. Defaults to `true`."
+        },
+        "hasAuthorization": {
+          "type": "boolean",
+          "description": "Whether Chatto currently has an Authorization header configured."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name for the webhook endpoint. Fixed after creation.",
+          "replaceOnChanges": true
+        },
+        "signingSecret": {
+          "type": "string",
+          "description": "HMAC signing secret Chatto returns once at creation. Unset on imported webhooks.",
+          "secret": true
+        },
+        "url": {
+          "type": "string",
+          "description": "Absolute HTTPS destination URL; HTTP is also allowed for localhost."
+        },
+        "webhookId": {
+          "type": "string",
+          "description": "Endpoint ID assigned by Chatto within the bot."
+        }
+      },
+      "required": [
+        "botUserId",
+        "name",
+        "url",
+        "hasAuthorization",
+        "webhookId"
+      ],
+      "inputProperties": {
+        "authorization": {
+          "type": "string",
+          "description": "Optional complete Authorization header value (e.g. `Bearer <token>`). Chatto never returns it on read.",
+          "secret": true
+        },
+        "botUserId": {
+          "type": "string",
+          "description": "User ID of the managed bot, e.g. the ID of a Bot resource.",
+          "replaceOnChanges": true
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether event delivery is active. Defaults to `true`."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name for the webhook endpoint. Fixed after creation.",
+          "replaceOnChanges": true
+        },
+        "url": {
+          "type": "string",
+          "description": "Absolute HTTPS destination URL; HTTP is also allowed for localhost."
+        }
+      },
+      "requiredInputs": [
+        "botUserId",
+        "name",
+        "url"
+      ]
+    },
     "chatto:index:BotPermission": {
       "description": "Grants one permission to a bot at server, group, room, or DM scope. A bot can use a permission only while its owner also holds it. Deleting the resource removes the grant. Import with `<botUserId>/<permission>/server`, `<botUserId>/<permission>/dm`, `<botUserId>/<permission>/group/<groupId>`, or `<botUserId>/<permission>/room/<roomId>`.",
       "properties": {

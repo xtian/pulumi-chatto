@@ -5,7 +5,8 @@ layout: package
 ---
 
 The Chatto provider manages [Chatto](https://chatto.run) servers: bots, bot
-permissions, room groups, rooms, room members, roles, and role permissions.
+outbound webhooks, bot permissions, room groups, rooms, room members, roles,
+and role permissions.
 
 ## Installation
 
@@ -192,6 +193,13 @@ secret `apiKey` output, which you can read with
 A bot can post only to rooms it belongs to. Universal rooms include it
 automatically; add it to any other room with `RoomMember`.
 
+Use `BotOutboundWebhook` to register an outbound webhook endpoint for a bot.
+Chatto POSTs room events to `url` signed with an HMAC signing secret that it
+returns once at creation. The provider stores it in the secret `signingSecret`
+output; an imported webhook has no `signingSecret` output. If you set the
+secret `authorization` header value, Chatto never returns it on read, and the
+provider reports whether one is configured via `hasAuthorization`.
+
 ```yaml
 resources:
   alertBot:
@@ -213,6 +221,13 @@ resources:
     properties:
       roomId: ${alerts.id}
       userId: ${alertBot.id}
+
+  alertBotWebhook:
+    type: chatto:BotOutboundWebhook
+    properties:
+      botUserId: ${alertBot.id}
+      name: alerts-hook
+      url: https://hooks.example.com/chatto
 ```
 
 ## Import
@@ -223,6 +238,7 @@ Import a resource with its resource ID:
 pulumi import chatto:index:Room alerts R7ooYlq4dv59W6j
 pulumi import chatto:index:RolePermission techPins tech/message.pin/room/R7ooYlq4dv59W6j
 pulumi import chatto:index:Bot alertBot U5kq2b7xS1fYh0a
+pulumi import chatto:index:BotOutboundWebhook alertBotWebhook U5kq2b7xS1fYh0a/W9mN4p2kQ8vLx3r
 pulumi import chatto:index:BotPermission alertBotPosts U5kq2b7xS1fYh0a/message.post/room/R7ooYlq4dv59W6j
 pulumi import chatto:index:RoomMember alertBotInAlerts R7ooYlq4dv59W6j/U5kq2b7xS1fYh0a
 ```
