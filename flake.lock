@@ -3,16 +3,16 @@
     "chatto": {
       "flake": false,
       "locked": {
-        "lastModified": 1796120353,
-        "narHash": "sha256-eIvT0wU2TrQJcgHJuIim419TXjmLGPJTU80wiPXsBTQ=",
+        "lastModified": 1798050017,
+        "narHash": "sha256-+Jt+Urmew+4WXSAO2qA4shiTPc3J8PrLUEqjsQQvXTE=",
         "owner": "chattocorp",
         "repo": "chatto",
-        "rev": "61cae0f1b7851792f975dc27b652c35e9bc7285f",
+        "rev": "3ca1ded86a4116e61e3964745fad0c9918bf0afa",
         "type": "github"
       },
       "original": {
         "owner": "chattocorp",
-        "ref": "v0.6.1",
+        "ref": "v0.6.2",
         "repo": "chatto",
         "type": "github"
       }
